@@ -16,7 +16,7 @@ dependencies:
   path_provider: ^2.1.6
   sqflite: ^2.4.4
   wakelock_plus: ^1.8.0
-  google_fonts: ^8.2.1
+  google_fonts: ^9.0.0
   flutter_markdown_plus: ^1.0.12
   http: ^1.4.0
   html: ^0.15.5
