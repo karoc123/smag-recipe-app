@@ -4,6 +4,9 @@ Sammlung geplanter Ideen und Features für SMAG, die später umgesetzt werden.
 
 > Vollständige Anforderungsspezifikation & tiefe Code-Analyse zu den Punkten 1–3:
 > [requirements_recipe_sharing.md](requirements_recipe_sharing.md)
+>
+> Ausgearbeitete Spezifikation zu den Punkten 4–12:
+> [requirements_ux_and_backup.md](requirements_ux_and_backup.md)
 
 ---
 
@@ -68,3 +71,75 @@ Sammlung geplanter Ideen und Features für SMAG, die später umgesetzt werden.
   - JPEG-Qualität bestätigen (Vorschlag: ~82 %).
   - Entscheiden, ob `SyncService._downloadImage()` Server-Bilder ebenfalls direkt normalisiert (Größe + Metadaten-Stripping) oder nur lokal gespeicherte Bilder.
   - Bestandsbilder (bereits gespeicherte Fotos oder aus Nextcloud gecachte Bilder) bleiben vorerst unverändert.
+
+---
+
+## 4. Simpler Küchentimer (System-Uhr-Intent)
+
+- **Status:** Konzept festgelegt (Umsetzung offen)
+- **Ziel:** Erkannte Zeitangaben in Zubereitungsschritten (z. B. `20 Min.`, `1 Std. 30 Min.`) antippbar machen und per Android `ACTION_SET_TIMER` direkt an die System-Uhr übergeben (`EXTRA_SKIP_UI = false`, vorausgefüllt mit Dauer & Rezeptname).
+- **Details & Android-Hinweise:** Siehe [requirements_ux_and_backup.md](requirements_ux_and_backup.md#21-simpler-küchentimer-action_set_timer) (`SET_ALARM`-Permission + `<queries>`-Eintrag).
+
+---
+
+## 5. Vollständiges Offline-Backup & Snapshot-Restore (ZIP)
+
+- **Status:** Konzept festgelegt (Umsetzung offen)
+- **Ziel:** Alle Rezepte (inkl. Bilder & Sync-Metadaten `remoteId`, `remoteDateModified`, `syncStatus`), `grid_slots`, `pending_deletions` sowie App-Einstellungen (Theme, Sprache, Cookbook-Override — ohne Zugangsdaten) als ZIP sichern und per *Alles ersetzen*-Restore wiederherstellen.
+- **Details:** Siehe [requirements_ux_and_backup.md](requirements_ux_and_backup.md#22-vollständiges-offline-backup--snapshot-restore-zip). Nutzt dieselben Pakete (`archive`, `share_plus`, `file_picker`) wie `.smag`.
+
+---
+
+## 6. Kategorie-Übersicht anreichern (Anzahl + Sortierung)
+
+- **Status:** Konzept festgelegt (Umsetzung offen)
+- **Ziel:** In `RecipeListScreen` die Rezeptanzahl dezent hinter jeder Kategorie anzeigen (inkl. *Alle Rezepte*) und in der Rezeptliste einen Sortier-Umschalter (*Name A–Z* vs. *Zuletzt geändert*) anbieten.
+- **Details:** Siehe [requirements_ux_and_backup.md](requirements_ux_and_backup.md#23-kategorie-übersicht-anreichern).
+
+---
+
+## 7. Kamera-Aufnahme im Editor
+
+- **Status:** Konzept festgelegt (Umsetzung offen)
+- **Ziel:** Neben der Galerie auch *Foto aufnehmen* (`ImageSource.camera`) über das bereits eingebundene `image_picker` anbieten. Delegiert an die System-Kamera-App (keine `CAMERA`-Permission im Manifest nötig); Bildverkleinerung/EXIF-Bereinigung aus Punkt 3 greift automatisch.
+- **Details:** Siehe [requirements_ux_and_backup.md](requirements_ux_and_backup.md#24-kamera-aufnahme-im-editor).
+
+---
+
+## 8. Warnung bei ungespeicherten Änderungen
+
+- **Status:** Konzept festgelegt (Umsetzung offen)
+- **Ziel:** Im `RecipeEditScreen` per `PopScope` vor dem Verwerfen nachfragen, sobald sich der Formularstand vom Ausgangsrezept unterscheidet.
+- **Details:** Siehe [requirements_ux_and_backup.md](requirements_ux_and_backup.md#25-warnung-bei-ungespeicherten-änderungen).
+
+---
+
+## 9. Nicht-blockierender Duplikat-Hinweis
+
+- **Status:** Konzept festgelegt (Umsetzung offen)
+- **Ziel:** Beim Speichern (und Importieren) case-insensitiv auf identische Rezeptnamen prüfen und einen nicht-blockierenden Hinweis anzeigen (*Umbenennen* / *Trotzdem speichern*) — schützt lokal und vor Nextcloud-HTTP-409.
+- **Details:** Siehe [requirements_ux_and_backup.md](requirements_ux_and_backup.md#26-nicht-blockierender-duplikat-hinweis).
+
+---
+
+## 10. Ruhiger Sync-Status in den Einstellungen
+
+- **Status:** Konzept festgelegt (Umsetzung offen)
+- **Ziel:** In `SettingsScreen` unter *Sync Management* (ohne Badge im Hauptscreen) den letzten erfolgreichen Sync-Zeitpunkt sowie die Anzahl offener Änderungen (`localOnly` + `pendingUpload`) und ungelöster Konflikte anzeigen.
+- **Details:** Siehe [requirements_ux_and_backup.md](requirements_ux_and_backup.md#27-ruhiger-sync-status-in-den-einstellungen).
+
+---
+
+## 11. Offline-Bildcache in der Leseansicht
+
+- **Status:** Konzept festgelegt (Umsetzung offen)
+- **Ziel:** In `RecipeViewScreen._networkImage()` `Image.network` durch `CachedNetworkImage` ersetzen (konsistent mit Grid und Thumbnail-Liste).
+- **Details:** Siehe [requirements_ux_and_backup.md](requirements_ux_and_backup.md#28-offline-bildcache-in-der-leseansicht).
+
+---
+
+## 12. Redundanten Listener in `Autocomplete` entfernen
+
+- **Status:** Code-Smell / Quick Fix
+- **Ziel:** In `lib/ui/recipe_edit_screen.dart:132-134` den bei jedem Rebuild neu registrierten `controller.addListener(...)` im `fieldViewBuilder` entfernen (`onChanged` und `onSelected` reichen aus).
+- **Details:** Siehe [requirements_ux_and_backup.md](requirements_ux_and_backup.md#29-listener-smell-in-autocomplete-entfernen).
